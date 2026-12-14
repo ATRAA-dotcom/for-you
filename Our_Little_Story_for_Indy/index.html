@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Indy — Our Little Story</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--pink:#e99ab8;--deep:#a94f76;--paper:#fffaf8;--ink:#75495a}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 15%,#fff0f5,transparent 35%),linear-gradient(135deg,#f8dce7,#f4c7d8 55%,#fbeaf0);font-family:'DM Sans',sans-serif;color:var(--ink);display:flex;align-items:center;justify-content:center;padding:28px 14px;overflow-x:hidden}
+body:before,body:after{content:"♡";position:fixed;color:#fff8;font-size:130px;pointer-events:none;animation:float 8s ease-in-out infinite}
+body:before{left:4%;top:8%}body:after{right:5%;bottom:5%;animation-delay:-4s}
+@keyframes float{50%{transform:translateY(-22px) rotate(12deg)}}
+.wrap{width:min(100%,980px);text-align:center;position:relative;z-index:1}
+.kicker{letter-spacing:.24em;text-transform:uppercase;font-size:11px;color:#a96783;margin-bottom:12px}
+h1{font:500 clamp(30px,5vw,48px) 'Playfair Display',serif;margin:0 0 8px;color:#9b4d70}
+.sub{font-size:13px;color:#986b7e;margin:0 0 24px}
+.book-scene{perspective:1800px;width:min(100%,800px);height: min( min(66vw,480px), 480px);min-height:360px;margin:auto;position:relative;filter:drop-shadow(0 24px 25px #9a4e6c35)}
+.book{width:100%;height:100%;position:relative;transform-style:preserve-3d}
+.spread{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;border-radius:10px 16px 16px 10px;overflow:hidden;background:var(--paper);box-shadow:inset 0 0 0 1px #e8cbd5}
+.spread:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:22px;transform:translateX(-50%);background:linear-gradient(90deg,#ead8d7aa,#fff8,#d7b8c3aa);z-index:3;pointer-events:none}
+.page{position:relative;padding:clamp(16px,3vw,34px);display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;background:linear-gradient(90deg,#fffaf8,#fffdfb)}
+.page.left{border-right:1px solid #f1dce3}
+.page.right{background:linear-gradient(90deg,#fffdfb,#fff7f9)}
+.page-no{position:absolute;bottom:12px;font-size:10px;color:#c18da2}
+.cover{background:linear-gradient(145deg,#f5bfd2,#fce8ef 55%,#eaa9c2);color:#8e4565}
+.cover .ornament{font-size:34px;margin-bottom:10px}
+.cover h2{font:600 clamp(26px,4vw,43px) 'Playfair Display',serif;line-height:1.1;margin:8px 0}
+.cover p{font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+.cover .frame{border:1px solid #fff9;padding:16px;width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.photo{display:block;width:100%;height:auto;max-height:250px;object-fit:contain;flex-shrink:1;border-radius:5px;box-shadow:0 8px 20px #8b536022}
+.caption{font:italic 15px 'Playfair Display',serif;line-height:1.55;margin:12px 0 0;text-align:center}
+.copy-title{font:500 clamp(20px,3vw,29px) 'Playfair Display',serif;color:#a45375;margin:0 0 14px}
+.copy{font-size:clamp(12px,1.6vw,14px);line-height:1.9;max-width:290px;margin:0 auto}
+.flower{color:#d78eaa;font-size:22px;margin:8px}
+.letter{font:italic 16px 'Playfair Display',serif;line-height:1.8;text-align:left;max-width:300px}
+.signature{font:italic 20px 'Playfair Display',serif;color:#a45375;margin-top:14px;align-self:flex-end}
+.controls{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+button{border:0;border-radius:999px;padding:12px 20px;background:#a95779;color:white;font:600 13px 'DM Sans',sans-serif;cursor:pointer;box-shadow:0 7px 16px #a9577930;transition:.2s}
+button:hover{transform:translateY(-2px);background:#914365}
+button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+#counter{font-size:12px;color:#9e6d81;min-width:88px}
+.hint{font-size:11px;color:#a8788d;margin-top:12px}
+@media(max-width:600px){
+ body{padding:22px 10px}.book-scene{height:410px;min-height:410px}
+ .page{padding:13px 11px}.photo{max-height:190px}.copy{font-size:11px;line-height:1.65}
+ .caption{font-size:12px}.letter{font-size:13px;line-height:1.65}
+ .spread:after{width:14px}
+}
+@media(max-width:390px){.book-scene{height:370px;min-height:370px}.page{padding:9px 7px}.photo{max-height:155px}}
+
+/* Animasi saat halaman buku dibalik */
+#spread{transform-origin:center center;will-change:transform,opacity}
+#spread.turn-next{animation:turnNext .62s cubic-bezier(.2,.72,.25,1)}
+#spread.turn-prev{animation:turnPrev .62s cubic-bezier(.2,.72,.25,1)}
+@keyframes turnNext{0%{transform:rotateY(0) scale(1);opacity:1}45%{transform:rotateY(-9deg) scale(.985);opacity:.72}100%{transform:rotateY(0) scale(1);opacity:1}}
+@keyframes turnPrev{0%{transform:rotateY(0) scale(1);opacity:1}45%{transform:rotateY(9deg) scale(.985);opacity:.72}100%{transform:rotateY(0) scale(1);opacity:1}}
+@media(max-width:600px){
+ body{padding:18px 9px}.wrap{width:100%}
+ .book-scene{width:100%;height:min(108vw,430px);min-height:320px;max-height:68vh}
+ .page{padding:clamp(8px,2.4vw,13px) clamp(6px,2vw,11px)}
+ .photo{max-height:min(42vw,190px)}
+ .copy{font-size:clamp(10px,2.8vw,12px);line-height:1.55}
+ .caption{font-size:clamp(10px,3vw,12px);line-height:1.45}
+ .letter{font-size:clamp(11px,3vw,13px);line-height:1.55}
+ .copy-title{font-size:clamp(16px,4vw,22px);margin-bottom:8px}
+ .page-no{bottom:6px;font-size:9px}
+ .controls{gap:8px;margin-top:14px}button{padding:10px 14px;font-size:12px}.hint{font-size:10px}
+}
+@media(max-width:360px){.book-scene{min-height:300px}.page{padding:6px 5px}.copy{font-size:10px}.caption{font-size:10px}}
+@media(prefers-reduced-motion:reduce){#spread.turn-next,#spread.turn-prev{animation:none}}
+
+
+.music-area{margin:14px auto 0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.music-label{font-size:11px;color:#a8788d;letter-spacing:.04em;text-align:center}
+#musicPlay{border:1px solid #d99ab5;border-radius:22px;background:#fff7fa;color:#9a5573;padding:8px 18px;font:inherit;font-size:13px;cursor:pointer}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <div class="kicker">a little book made with love</div>
+  <h1>For Indy ♡</h1>
+  <p class="sub">A tiny story for your seventeenth birthday</p>
+
+  <section class="book-scene" aria-label="Buku cerita ulang tahun">
+    <div class="book">
+      <div class="spread" id="spread">
+        <article class="page left" id="leftPage"></article>
+        <article class="page right" id="rightPage"></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="controls">
+    <button id="prev" type="button">← Sebelumnya</button>
+    <span id="counter">Sampul</span>
+    <button id="next" type="button">Buka halaman →</button>
+  </div>
+  <div class="music-area">
+    <div class="music-label">♫ Lagu untuk Indy</div>
+    <button id="musicPlay" type="button">▶ Putar Lagu</button>
+    <div class="music-label" id="musicStatus">Lagu akan mencoba diputar otomatis saat web dibuka ♡</div>
+    <audio id="indyAudio" preload="auto" autoplay>
+      <source src="lagu-indy.m4a" type="audio/mp4">
+    </audio>
+  </div>
+  <div class="hint">Klik tombol untuk membalik halaman • dibuat khusus untuk Indy</div>
+</main>
+<script>
+const pages = [
+  {left:`<div class="cover" style="width:100%;height:100%;padding:13px"><div class="frame"><div class="ornament">♡ ✿ ♡</div><p>the story of</p><h2>Our Little<br>Story</h2><p>for Indy · chapter 17</p><div class="ornament">✧</div><small>with love, Ari Yanuandri</small></div></div>`,
+   right:`<div class="flower">✿ &nbsp; ♡ &nbsp; ✿</div><img class="photo opening-photo" src="opening.jpg" alt="Foto pembuka" style="width:auto;max-width:100%;max-height:185px;object-fit:contain;margin:0 auto 7px"><h2 class="copy-title">Untuk Indy</h2><p class="copy">Ada satu halaman kecil yang ingin aku berikan hari ini. Bukan buku yang sempurna, tapi dibuat dengan sepenuh hati untuk seseorang yang spesial.</p><div class="flower">♡</div><p class="caption">“Hari ini, cerita indahmu bertambah satu bab.”</p><span class="page-no">01</span>`},
+  {left:`<h2 class="copy-title">Sebuah kenangan</h2><img class="photo" src="memory-1.jpg" alt="Kenangan bersama"><p class="caption">Salah satu momen sederhana yang ingin selalu diingat.</p><span class="page-no">02</span>`,
+   right:`<h2 class="copy-title">Hal-hal kecil</h2><p class="copy">Kadang yang paling berkesan bukan hal besar. Bisa jadi cuma foto sederhana, candaan kecil, atau waktu yang kita habiskan bersama.</p><div class="flower">♡</div><p class="copy">Terima kasih sudah menjadi bagian dari banyak kenangan baik.</p><span class="page-no">03</span>`},
+  {left:`<h2 class="copy-title">Senyum dalam cerita</h2><img class="photo" src="memory-2.jpg" alt="Kenangan malam"><p class="caption">Momen yang mungkin sederhana, tapi punya tempat sendiri.</p><span class="page-no">04</span>`,
+   right:`<h2 class="copy-title">Untuk hari-harimu</h2><p class="copy">Semoga hari-harimu ke depan dipenuhi hal-hal yang membuatmu bahagia. Semoga kamu selalu punya keberanian untuk mencoba, tumbuh, dan mengejar apa yang kamu impikan.</p><div class="flower">✿</div><p class="copy">Jangan lupa bangga pada dirimu sendiri, ya.</p><span class="page-no">05</span>`},
+  {left:`<h2 class="copy-title">Potongan cerita</h2><img class="photo" src="memory-3.jpg" alt="Foto kenangan"><p class="caption">Satu lagi potongan kecil dari cerita kita.</p><span class="page-no">06</span>`,
+   right:`<h2 class="copy-title">Satu harapan</h2><p class="copy">Di umur yang baru ini, semoga Indy selalu diberi kesehatan, ketenangan, rezeki yang baik, dan dikelilingi orang-orang yang tulus menyayangimu.</p><div class="flower">♡ ✧ ♡</div><p class="copy">Semoga banyak hal baik datang satu per satu.</p><span class="page-no">07</span>`},
+  {left:`<h2 class="copy-title">Momen favorit</h2><img class="photo" src="memory-4.jpg" alt="Foto bersama"><p class="caption">Terima kasih untuk setiap cerita yang sudah kita buat.</p><span class="page-no">08</span>`,
+   right:`<h2 class="copy-title">A little note</h2><div class="letter">Indy, selamat ulang tahun yang ke-17. Terima kasih sudah hadir dan membuat banyak hari terasa lebih berwarna. Tetap jadi Indy yang punya banyak mimpi dan jangan pernah meragukan kemampuan diri sendiri. Aku berharap tahun ini membawa banyak kebahagiaan untukmu.</div><div class="signature">— Ari Yanuandri ♡</div><span class="page-no">09</span>`},
+  {left:`<div class="cover" style="width:100%;height:100%;padding:12px"><div class="frame"><div class="ornament">♡</div><h2>Happy<br>17th Birthday</h2><p>dear Indy</p><div class="ornament">✿ ✧ ✿</div><small>May your days be lovely</small></div></div>`,
+   right:`<img class="photo closing-photo" src="closing-landscape.jpg" alt="Foto penutup" style="width:100%;height:auto;max-height:190px;object-fit:contain;margin:0 auto"><p class="caption">terima kasih sayangkuu, I LOVE U</p><span class="page-no">10</span>`}
+];
+let index=0;
+const left=document.getElementById('leftPage'), right=document.getElementById('rightPage');
+const counter=document.getElementById('counter'), prev=document.getElementById('prev'), next=document.getElementById('next');
+function render(){
+ const p=pages[index]; left.innerHTML=p.left; right.innerHTML=p.right;
+ counter.textContent=index===0?'Sampul depan':index===pages.length-1?'Sampul belakang':`Spread ${index+1} / ${pages.length}`;
+ prev.disabled=index===0; next.disabled=index===pages.length-1;
+}
+// Efek suara kertas saat tombol halaman ditekan (dibuat oleh browser).
+let audioContext;
+function paperSound(){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  audioContext=audioContext||new AudioCtx();
+  if(audioContext.state==="suspended")audioContext.resume();
+  const now=audioContext.currentTime;
+  function rustle(delay,duration,volume,low,high){
+   const size=Math.floor(audioContext.sampleRate*duration);
+   const buffer=audioContext.createBuffer(1,size,audioContext.sampleRate);
+   const data=buffer.getChannelData(0);
+   for(let i=0;i<size;i++){
+    const t=i/size;
+    const envelope=Math.pow(Math.sin(Math.PI*t),1.35)*(1-t*.35);
+    data[i]=(Math.random()*2-1)*envelope*.8;
+   }
+   const source=audioContext.createBufferSource();source.buffer=buffer;
+   const filter=audioContext.createBiquadFilter();filter.type="bandpass";
+   filter.frequency.setValueAtTime(high,now+delay);
+   filter.frequency.exponentialRampToValueAtTime(low,now+delay+duration);
+   filter.Q.value=.65;
+   const gain=audioContext.createGain();
+   gain.gain.setValueAtTime(.0001,now+delay);
+   gain.gain.exponentialRampToValueAtTime(volume,now+delay+.035);
+   gain.gain.exponentialRampToValueAtTime(.0001,now+delay+duration);
+   source.connect(filter);filter.connect(gain);gain.connect(audioContext.destination);
+   source.start(now+delay);source.stop(now+delay+duration+.02);
+  }
+  rustle(0,.34,.12,520,2400);
+  rustle(.07,.25,.055,850,3300);
+  const osc=audioContext.createOscillator(), gain=audioContext.createGain();
+  osc.type="sine";osc.frequency.setValueAtTime(115,now+.22);
+  osc.frequency.exponentialRampToValueAtTime(72,now+.34);
+  gain.gain.setValueAtTime(.0001,now+.22);
+  gain.gain.exponentialRampToValueAtTime(.035,now+.245);
+  gain.gain.exponentialRampToValueAtTime(.0001,now+.36);
+  osc.connect(gain);gain.connect(audioContext.destination);
+  osc.start(now+.22);osc.stop(now+.37);
+ }catch(e){}
+}
+
+// Lagu lokal: coba autoplay saat web dibuka.
+// Browser tertentu memblokir autoplay bersuara sampai ada interaksi pengguna.
+const indyAudio = document.getElementById('indyAudio');
+const musicButton = document.getElementById('musicPlay');
+const musicStatus = document.getElementById('musicStatus');
+
+function updateMusicUI(){
+ if(indyAudio.paused){
+  musicButton.textContent = '▶ Putar Lagu';
+ } else {
+  musicButton.textContent = 'Ⅱ Jeda Lagu';
+  musicStatus.textContent = '♫ Sedang diputar untuk Indy';
+ }
+}
+function startIndyMusic(){
+ indyAudio.play().then(updateMusicUI).catch(()=>{
+  musicStatus.textContent = 'Autoplay diblokir browser. Tekan Putar Lagu atau Buka halaman ♡';
+  musicButton.textContent = '▶ Putar Lagu';
+ });
+}
+musicButton.addEventListener('click',()=>{
+ if(indyAudio.paused) startIndyMusic();
+ else { indyAudio.pause(); updateMusicUI(); }
+});
+indyAudio.addEventListener('play',updateMusicUI);
+indyAudio.addEventListener('pause',()=>{
+ if(indyAudio.currentTime > 0) musicStatus.textContent = 'Lagu dijeda ♡';
+});
+indyAudio.addEventListener('ended',()=>{
+ musicButton.textContent = '▶ Putar Lagi';
+ musicStatus.textContent = 'Lagu selesai ♡';
+});
+window.addEventListener('load',startIndyMusic);
+
+function turnPage(direction){
+ const target=index+direction;if(target<0||target>=pages.length)return;
+ paperSound();spread.classList.remove("turn-next","turn-prev");void spread.offsetWidth;
+ index=target;render();spread.classList.add(direction>0?"turn-next":"turn-prev");
+ window.setTimeout(()=>spread.classList.remove("turn-next","turn-prev"),650);
+}
+prev.addEventListener('click',()=>turnPage(-1));
+next.addEventListener('click',()=>{startIndyMusic();turnPage(1);});
+render();
+</script>
+</body>
+</html>
